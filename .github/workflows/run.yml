@@ -53,7 +53,7 @@ jobs:
         DFLOW_S3_STORAGE_CLIENT: ${{ vars.DFLOW_S3_STORAGE_CLIENT }}
         BOHRIUM_PROJECT_ID: ${{ vars.BOHRIUM_PROJECT_ID }}
         BOHRIUM_USERNAME: ${{ secrets.BOHRIUM_USERNAME }}
-        BOHRIUM_AUTHORIZATION: ${{ secrets.BOHRIUM_AUTHORIZATION }}
+        BOHRIUM_ACCESS_KEY: ${{ secrets.BOHRIUM_AUTHORIZATION }}
         BOHRIUM_PASSWORD: ${{ secrets.BOHRIUM_PASSWORD }}
       run: |
         lambench ${{ github.event.inputs.args }}
