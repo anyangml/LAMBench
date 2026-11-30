@@ -31,6 +31,17 @@ jobs:
     - name: Install dependencies
       run: |
         pip install .[dflow]
+    
+    - name: Check Runner IP
+
+      run: |
+        echo "Runner public IP:"
+        curl -fsSL https://ip.me
+        echo ""
+        echo "Runner hostname:"
+        hostname
+        echo "Runner location:"
+        curl -fsSL https://ipinfo.io/json
 
     - name: Manual Approval
       uses: trstringer/manual-approval@v1
