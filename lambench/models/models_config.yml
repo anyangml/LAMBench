@@ -48,7 +48,7 @@
   model_type: DP
   model_family: DP
   model_path: /bohr/testmodel-gevy/v17/dpa4p5mini/dpa4p5mini_261116_6M.pt
-  virtualenv: registry.dp.tech/dptech/dp/native/prod-26832/triton:dpa4p5
+  virtualenv: registry.dp.tech/dptech/dp/native/prod-26832/triton:dpa4p5fix
   model_metadata:
     pretty_name: DPA-4.5-6M-Mini
     date_added: 2026-11-30
