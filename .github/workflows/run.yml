@@ -16,7 +16,7 @@ on:
 
 jobs:
   run-lambench:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, lambench-pro6000]
 
     steps:
     - name: Checkout repository
