@@ -15,7 +15,23 @@ on:
 
 
 jobs:
+  approval:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+    - name: Manual Approval
+      uses: trstringer/manual-approval@v1
+      with:
+        secret: ${{ github.token }}
+        approvers: ${{ vars.APPROVERS }}
+        minimum-approvals: 1
+        fail-on-denial: false
+
   run-lambench:
+    needs: approval
+    if: ${{ !cancelled() && (github.event_name != 'push' || needs.approval.result == 'success') }}
     runs-on: [self-hosted, lambench-pro6000]
 
     steps:
@@ -42,15 +58,6 @@ jobs:
         hostname
         echo "Runner location:"
         curl -fsSL https://ipinfo.io/json
-
-    - name: Manual Approval
-      uses: trstringer/manual-approval@v1
-      if: github.event_name == 'push'
-      with:
-        secret: ${{ github.token }}
-        approvers: ${{ vars.APPROVERS }}
-        minimum-approvals: 1
-        fail-on-denial: false
 
     - name: Run LAMBench
       env:
